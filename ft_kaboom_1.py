@@ -1,0 +1,12 @@
+"""Demonstrate the failure caused by a circular dependency."""
+
+print("=== Kaboom 1 ===")
+print()
+print("Access to alchemy/grimoire/dark_spellbook.py directly")
+print()
+print("Test import now - THIS WILL RAISE AN UNCAUGHT EXCEPTION")
+print()
+
+from alchemy.grimoire.dark_spellbook import dark_spell_record  # noqa: E402
+
+print(dark_spell_record("Necromancy", "Bats and arsenic"))
